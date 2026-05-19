@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Fake News Detection</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial;
+            background:linear-gradient(135deg,#141e30,#243b55);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:70%;
+            background:rgba(255,255,255,0.1);
+            padding:40px;
+            border-radius:20px;
+            backdrop-filter:blur(10px);
+            text-align:center;
+            color:white;
+            box-shadow:0 0 20px rgba(0,0,0,0.4);
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        textarea{
+            width:90%;
+            height:180px;
+            border:none;
+            border-radius:15px;
+            padding:20px;
+            font-size:16px;
+            outline:none;
+        }
+
+        button{
+            margin-top:20px;
+            padding:12px 35px;
+            border:none;
+            border-radius:10px;
+            background:#ff9800;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:scale(1.05);
+        }
+
+        .result{
+            margin-top:25px;
+            font-size:28px;
+            font-weight:bold;
+            color:#00ff99;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake News Detection System</h1>
+
+        <form action="/predict" method="POST">
+
+            <textarea 
+                name="news"
+                placeholder="Enter news text here">
+            </textarea>
+
+            <br>
+
+            <button type="submit">
+                Check News
+            </button>
+
+        </form>
+
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+
+    </div>
+
+</body>
+
+</html>
